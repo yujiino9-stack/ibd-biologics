@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IBD バイオ製剤・分子標的薬まとめ v3</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Helvetica Neue',Arial,'Hiragino Kaku Gothic ProN','Hiragino Sans',Meiryo,sans-serif;color:#1a1a1a;background:#f5f5f3;font-size:14px}
+.container{max-width:1100px;margin:0 auto;padding:24px 16px}
+h1{font-size:20px;font-weight:500;margin-bottom:4px}
+.subtitle{font-size:12px;color:#888;margin-bottom:20px}
+.tabs{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:20px;border-bottom:1px solid #ddd;padding-bottom:0}
+.tab{padding:8px 14px;font-size:13px;cursor:pointer;border:none;background:none;color:#888;border-bottom:2px solid transparent;margin-bottom:-1px;transition:color 0.15s}
+.tab:hover{color:#333}
+.tab.active{color:#185FA5;border-bottom-color:#185FA5;font-weight:500}
+.section{display:none}.section.active{display:block}
+.filter-bar{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap;align-items:center}
+.fbtn{padding:5px 12px;font-size:12px;border:1px solid #ccc;border-radius:20px;cursor:pointer;background:#fff;color:#666;transition:all 0.15s}
+.fbtn.on{background:#E6F1FB;border-color:#185FA5;color:#0C447C;font-weight:500}
+table{width:100%;border-collapse:collapse;font-size:13px;background:#fff;border-radius:10px;overflow:hidden}
+th{background:#f0f0ec;padding:9px 10px;text-align:left;font-weight:500;font-size:12px;color:#666;border-bottom:1px solid #e0e0e0}
+td{padding:9px 10px;border-bottom:1px solid #ececec;vertical-align:top;line-height:1.6}
+tr:last-child td{border-bottom:none}
+.badge{display:inline-block;padding:2px 7px;border-radius:10px;font-size:11px;font-weight:500;white-space:nowrap}
+.b-tnf{background:#FAECE7;color:#993C1D}
+.b-il{background:#EEEDFE;color:#3C3489}
+.b-integ{background:#E1F5EE;color:#0F6E56}
+.b-jak{background:#FAEEDA;color:#854F0B}
+.b-cd{background:#E6F1FB;color:#185FA5}
+.b-uc{background:#EAF3DE;color:#3B6D11}
+.b-both{background:#F1EFE8;color:#5F5E5A}
+.b-new{background:#FBEAF0;color:#72243E;border:1px solid #ED93B1}
+.card{background:#fff;border:1px solid #e0e0e0;border-radius:10px;padding:14px 16px;margin-bottom:14px}
+.card-title{font-size:14px;font-weight:500;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.drug-row{display:none}
+.drug-row.show{display:table-row}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.algo-box{background:#f7f7f4;border-radius:8px;padding:12px 14px;font-size:13px;line-height:1.7}
+.algo-box h4{font-size:13px;font-weight:500;margin-bottom:6px;color:#333}
+.warn-box{background:#FAEEDA;border-left:3px solid #BA7517;padding:10px 14px;font-size:12px;color:#633806;margin-top:10px;line-height:1.6}
+.info-box{background:#E6F1FB;border-left:3px solid #185FA5;padding:10px 14px;font-size:12px;color:#0C447C;margin-top:10px;line-height:1.6}
+.new-box{background:#FBEAF0;border-left:3px solid #D4537E;padding:10px 14px;font-size:12px;color:#72243E;margin-top:10px;line-height:1.6}
+.dose-drug{font-weight:500;font-size:13px}
+.dose-label{font-size:11px;color:#999}
+.sub-label{font-size:11px;font-weight:500;color:#777}
+.updated-row{background:#fff8fb}
+.header-bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+.footer{margin-top:24px;font-size:11px;color:#aaa;text-align:right}
+@media(max-width:600px){.grid2{grid-template-columns:1fr}.tabs{gap:2px}.tab{padding:7px 9px;font-size:12px}}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header-bar">
+    <div>
+      <h1>IBD バイオ製剤・分子標的薬まとめ</h1>
+      <p class="subtitle">対象：クローン病（CD）・潰瘍性大腸炎（UC）｜最終更新：2025年6月（グセルクマブ CD承認・投与修正）</p>
+    </div>
+    <span class="badge b-new">2025年6月 更新 v3</span>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="showTab('list',this)">薬剤一覧・作用機序</button>
+    <button class="tab" onclick="showTab('dose',this)">用法・用量</button>
+    <button class="tab" onclick="showTab('select',this)">適応・使い分け</button>
+    <button class="tab" onclick="showTab('se',this)">副作用・注意事項</button>
+    <button class="tab" onclick="showTab('ins',this)">保険適用・審査基準</button>
+  </div>
+
+  <!-- 薬剤一覧 -->
+  <div id="tab-list" class="section active">
+    <div class="filter-bar">
+      <span style="font-size:12px;color:#888">疾患で絞り込み：</span>
+      <button class="fbtn on" id="f-all" onclick="filterDrugs('all')">すべて</button>
+      <button class="fbtn" id="f-cd" onclick="filterDrugs('cd')">クローン病</button>
+      <button class="fbtn" id="f-uc" onclick="filterDrugs('uc')">潰瘍性大腸炎</button>
+    </div>
+    <div style="overflow-x:auto">
+    <table>
+      <thead><tr><th>薬剤名（略号）</th><th>分類</th><th>適応</th><th>作用機序</th><th>投与経路</th></tr></thead>
+      <tbody>
+        <tr class="drug-row show" data-dis="both"><td><span class="dose-drug">インフリキシマブ</span><br><span class="dose-label">IFX / レミケード</span></td><td><span class="badge b-tnf">TNF-α阻害</span></td><td><span class="badge b-both">CD・UC</span></td><td>TNF-αに結合し炎症シグナルを遮断。キメラ型（マウス25%）</td><td>点滴静注</td></tr>
+        <tr class="drug-row show" data-dis="both"><td><span class="dose-drug">アダリムマブ</span><br><span class="dose-label">ADA / ヒュミラ</span></td><td><span class="badge b-tnf">TNF-α阻害</span></td><td><span class="badge b-both">CD・UC</span></td><td>完全ヒト型抗TNFα抗体。皮下注可能で外来管理しやすい</td><td>皮下注射</td></tr>
+        <tr class="drug-row show" data-dis="uc"><td><span class="dose-drug">ゴリムマブ</span><br><span class="dose-label">GOL / シンポニー</span></td><td><span class="badge b-tnf">TNF-α阻害</span></td><td><span class="badge b-uc">UC</span></td><td>完全ヒト型抗TNFα抗体。UC専用。月1回投与で利便性高い</td><td>皮下注射</td></tr>
+        <tr class="drug-row show" data-dis="both"><td><span class="dose-drug">ウステキヌマブ</span><br><span class="dose-label">UST / ステラーラ</span></td><td><span class="badge b-il">IL-12/23阻害</span></td><td><span class="badge b-both">CD・UC</span></td><td>IL-12・IL-23のp40サブユニットを標的。Th1・Th17経路を抑制</td><td>IV（初回）→SC</td></tr>
+        <tr class="drug-row show" data-dis="cd"><td><span class="dose-drug">リサンキズマブ</span><br><span class="dose-label">RIS / スキリージ</span></td><td><span class="badge b-il">IL-23阻害</span></td><td><span class="badge b-cd">CD</span> <span class="dose-label">※米FDA：UC承認済</span></td><td>IL-23のp19サブユニット選択的阻害。Th17経路を特異的に遮断</td><td>IV（導入）→SC</td></tr>
+        <tr class="drug-row show" data-dis="uc"><td><span class="dose-drug">ミリキズマブ</span><br><span class="dose-label">MIL / オンボー</span></td><td><span class="badge b-il">IL-23阻害</span></td><td><span class="badge b-uc">UC</span> <span class="dose-label">※米FDA：CD承認済</span></td><td>IL-23のp19サブユニット選択的阻害。UC専用（日本）</td><td>IV（導入）→SC</td></tr>
+        <tr class="drug-row show updated-row" data-dis="both">
+          <td><span class="dose-drug">グセルクマブ</span> <span class="badge b-new">NEW</span><br><span class="dose-label">GSK / トレムフィア</span></td>
+          <td><span class="badge b-il">IL-23阻害</span></td>
+          <td><span class="badge b-both">CD・UC</span></td>
+          <td>IL-23 p19阻害＋炎症性単球のCD64にも結合する<strong style="font-weight:500">dual-acting</strong>。<br>CD：<strong style="font-weight:500">導入からSC完結可能</strong>な唯一のIL-23阻害薬（IVも選択可）<br>UC：IV導入→SC維持（日本。SC導入は申請中）</td>
+          <td>SC または IV<br><span class="dose-label">（CD：どちらも可）</span><br><span class="dose-label">（UC：IV導入→SC維持）</span></td>
+        </tr>
+        <tr class="drug-row show" data-dis="both"><td><span class="dose-drug">ベドリズマブ</span><br><span class="dose-label">VED / エンタイビオ</span></td><td><span class="badge b-integ">インテグリン阻害</span></td><td><span class="badge b-both">CD・UC</span></td><td>α4β7インテグリンを選択的に阻害。腸管特異的に白血球浸潤を抑制</td><td>点滴静注/皮下注</td></tr>
+        <tr class="drug-row show" data-dis="uc"><td><span class="dose-drug">トファシチニブ</span><br><span class="dose-label">TOF / ゼルヤンツ</span></td><td><span class="badge b-jak">JAK阻害</span></td><td><span class="badge b-uc">UC</span></td><td>JAK1/3を阻害。多様なサイトカインシグナルを同時遮断。経口薬</td><td>経口</td></tr>
+        <tr class="drug-row show" data-dis="both"><td><span class="dose-drug">ウパダシチニブ</span><br><span class="dose-label">UPA / リンヴォック</span></td><td><span class="badge b-jak">JAK阻害</span></td><td><span class="badge b-both">CD・UC</span></td><td>JAK1選択的阻害薬（第2世代）。経口で即効性あり</td><td>経口</td></tr>
+        <tr class="drug-row show" data-dis="uc"><td><span class="dose-drug">フィルゴチニブ</span><br><span class="dose-label">FIL / ジセレカ</span></td><td><span class="badge b-jak">JAK阻害</span></td><td><span class="badge b-uc">UC</span></td><td>JAK1選択的阻害薬（第2世代）。UC専用。男性生殖への影響が少ない</td><td>経口</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+
+  <!-- 用法・用量 -->
+  <div id="tab-dose" class="section">
+    <div class="card">
+      <div class="card-title"><span class="badge b-tnf">TNF-α阻害薬</span></div>
+      <div style="overflow-x:auto"><table>
+        <thead><tr><th style="width:130px">薬剤</th><th>導入療法</th><th>維持療法</th></tr></thead>
+        <tbody>
+          <tr><td><span class="dose-drug">IFX</span><br><span class="dose-label">レミケード</span></td><td>5mg/kg IV 0・2・6週</td><td>5mg/kg IV 8週毎（効果不十分で10mg/kgへ増量可）</td></tr>
+          <tr><td><span class="dose-drug">ADA</span><br><span class="dose-label">ヒュミラ</span></td><td>160mg SC→2週後80mg</td><td>40mg SC 2週毎（効果不十分で週1回へ）</td></tr>
+          <tr><td><span class="dose-drug">GOL</span><br><span class="dose-label">シンポニー</span></td><td>200mg SC→4週後100mg</td><td>50mg SC 4週毎</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="badge b-il">IL-12/23・IL-23阻害薬</span></div>
+      <div style="overflow-x:auto"><table>
+        <thead><tr><th style="width:130px">薬剤</th><th>導入療法</th><th>維持療法</th></tr></thead>
+        <tbody>
+          <tr><td><span class="dose-drug">UST</span><br><span class="dose-label">ステラーラ</span></td><td>体重別 IV 単回<br><span class="dose-label">≤55kg：260mg / 55〜85kg：390mg / >85kg：520mg</span></td><td>90mg SC 8週毎</td></tr>
+          <tr><td><span class="dose-drug">RIS</span><br><span class="dose-label">スキリージ</span></td><td>600mg IV 0・4・8週（3回）</td><td>360mg SC 8週毎</td></tr>
+          <tr><td><span class="dose-drug">MIL</span><br><span class="dose-label">オンボー</span></td><td>300mg IV 0・4・8週（3回）</td><td>200mg SC 4週毎</td></tr>
+          <tr class="updated-row">
+            <td><span class="dose-drug">GSK</span> <span class="badge b-new">修正</span><br><span class="dose-label">トレムフィア</span></td>
+            <td>
+              <span class="sub-label">【CD】標準：</span>400mg SC 0・4・8週<br>
+              <span class="sub-label">【CD】代替：</span>200mg IV 0・4・8週<br>
+              <span class="sub-label">【UC】：</span>200mg IV 0・4・8週<br>
+              <span class="dose-label">※UCのSC導入は日本では申請中</span>
+            </td>
+            <td>
+              <span class="sub-label">【CD・UC共通】</span><br>
+              100mg SC 8週毎（標準）<br>
+              または 200mg SC 4週毎<br>
+              <span class="dose-label">CD：製剤投与開始16週後から<br>UC：IV最終投与8週後から</span>
+            </td>
+          </tr>
+        </tbody>
+      </table></div>
+      <div class="new-box">✦ グセルクマブ CDのポイント：導入から維持まで全てSCで完結できる唯一のIL-23阻害薬（2025年6月承認）。IVによる導入も選択可能で、患者の状況に応じて使い分けられる。UCはIV導入→SC維持（日本）。</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="badge b-integ">インテグリン阻害薬</span></div>
+      <div style="overflow-x:auto"><table>
+        <thead><tr><th style="width:130px">薬剤</th><th>導入療法</th><th>維持療法</th></tr></thead>
+        <tbody>
+          <tr><td><span class="dose-drug">VED</span><br><span class="dose-label">エンタイビオ</span></td><td>300mg IV 0・2・6週</td><td>300mg IV 8週毎 または 108mg SC 2週毎</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="badge b-jak">JAK阻害薬（経口）</span></div>
+      <div style="overflow-x:auto"><table>
+        <thead><tr><th style="width:130px">薬剤</th><th>導入療法</th><th>維持療法</th></tr></thead>
+        <tbody>
+          <tr><td><span class="dose-drug">TOF</span><br><span class="dose-label">ゼルヤンツ</span></td><td>10mg BID × 8週</td><td>5mg BID（重症持続は10mg BID継続可）</td></tr>
+          <tr><td><span class="dose-drug">UPA（UC）</span><br><span class="dose-label">リンヴォック</span></td><td>45mg QD × 8週</td><td>15mg QD（重症は30mg QD）</td></tr>
+          <tr><td><span class="dose-drug">UPA（CD）</span><br><span class="dose-label">リンヴォック</span></td><td>45mg QD × 12週</td><td>15mg QD（重症は30mg QD）</td></tr>
+          <tr><td><span class="dose-drug">FIL</span><br><span class="dose-label">ジセレカ</span></td><td>200mg QD</td><td>200mg QD（導入・維持同量）</td></tr>
+        </tbody>
+      </table></div>
+      <div class="info-box">💊 JAK阻害薬は経口投与で即効性（1〜2週で効果発現）。維持療法は必要最小限の用量へ減量を検討する。</div>
+    </div>
+  </div>
+
+  <!-- 適応・使い分け -->
+  <div id="tab-select" class="section">
+    <div class="card">
+      <div class="card-title">治療ポジショニングの考え方</div>
+      <div style="overflow-x:auto"><table>
+        <thead><tr><th>ライン</th><th>クローン病（CD）</th><th>潰瘍性大腸炎（UC）</th></tr></thead>
+        <tbody>
+          <tr><td style="font-weight:500">1st biologic</td><td>IFX または ADA<br><span class="dose-label">（TNF阻害薬が標準）</span></td><td>IFX / ADA / GOL<br><span class="dose-label">（TNF阻害薬または VED）</span></td></tr>
+          <tr><td style="font-weight:500">TNF不応・不耐</td><td>UST、VED、RIS、UPA、GSK から選択</td><td>UST、VED、MIL、UPA、TOF、FIL、GSK から選択</td></tr>
+          <tr><td style="font-weight:500">特殊状況</td><td colspan="2">感染リスク高→VED優先 / 速効性必要→JAK阻害薬 / 妊娠希望→TNF・VED・UST優先 / 外来SC完結希望→GSK(CD)・ADA・GOL</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+    <div class="grid2">
+      <div class="algo-box"><h4>感染リスクが高い患者</h4>VEDは腸管選択的で全身免疫抑制が少なく第一選択候補。TNF阻害薬は結核・真菌感染に注意。JAK阻害薬は帯状疱疹ワクチン接種を考慮。</div>
+      <div class="algo-box"><h4>速効性が求められる場面</h4>JAK阻害薬（TOF・UPA）は1〜2週での効果発現が可能。入院中の急性増悪・ステロイド依存例に有利。生物学的製剤は数週〜数ヶ月を要する。</div>
+      <div class="algo-box"><h4>妊娠・授乳を希望する患者</h4>TNF阻害薬（特にIFX・ADA）は比較的安全性データが豊富。VED・USTも使用可能なデータあり。JAK阻害薬は禁忌。妊娠希望時は事前に切り替え検討。</div>
+      <div class="algo-box"><h4>腸管外合併症（関節炎・皮疹）</h4>TNF阻害薬は関節・皮膚への有効性あり。VEDは腸管外合併症への効果は限定的。USTは乾癬関節炎にも承認あり。GSKも乾癬・乾癬性関節炎に既承認。</div>
+      <div class="algo-box"><h4>TNF抗体産生・2次無効</h4>同一クラス内の切り替えより異なる作用機序への変更が原則。TDM（トラフ値・抗体測定）を参考に意思決定。</div>
+      <div class="algo-box"><h4>グセルクマブの特徴的な位置付け</h4>CDでは導入〜維持まで全SC投与が可能（日本初）で外来完結しやすい。UCはIV導入→SC維持（SC導入は申請中）。dual-acting機序による付加価値にも注目。</div>
+    </div>
+  </div>
+
+  <!-- 副作用 -->
+  <div id="tab-se" class="section">
+    <div style="overflow-x:auto"><table>
+      <thead><tr><th style="width:130px">薬剤分類</th><th>主な副作用・リスク</th><th>スクリーニング・モニタリング</th><th>特記事項</th></tr></thead>
+      <tbody>
+        <tr><td><span class="badge b-tnf">TNF-α阻害薬</span><br><span class="dose-label">IFX・ADA・GOL</span></td><td>● 感染症（結核・日和見感染）<br>● 脱髄疾患（MS増悪）<br>● うっ血性心不全悪化<br>● 悪性腫瘍リスク<br>● 点滴反応（IFX）<br>● 抗薬物抗体産生</td><td>● 結核（IGRA・胸部X線）<br>● B型肝炎（HBs-Ag・HBc-Ab）<br>● 定期CBC・肝機能<br>● TDM（トラフ値・抗体）</td><td>IFXはキメラ型のため抗体産生リスクあり。AZA併用で抑制可。</td></tr>
+        <tr><td><span class="badge b-il">IL-12/23・IL-23阻害薬</span><br><span class="dose-label">UST・RIS・MIL・GSK</span></td><td>● 感染症（上気道炎・鼻咽頭炎）<br>● 注射部位反応<br>● 頭痛・倦怠感<br>● 悪性腫瘍（理論的リスク）</td><td>● 感染症スクリーニング（結核・B肝）<br>● 定期CBC・肝機能</td><td>全体的に安全性プロファイルが良好。高齢者・感染リスクが高い患者にも比較的使いやすい。</td></tr>
+        <tr><td><span class="badge b-integ">インテグリン阻害薬</span><br><span class="dose-label">VED</span></td><td>● 上気道炎・鼻咽頭炎<br>● 頭痛・関節痛<br>● PML（臨床的には極めてまれ）<br>● 点滴反応</td><td>● JCウイルス抗体（理論的監視）<br>● 定期CBC・肝機能</td><td>腸管選択性により全身感染症リスクが低い。TNF後の選択肢として安全性面で優位。</td></tr>
+        <tr><td><span class="badge b-jak">JAK阻害薬</span><br><span class="dose-label">TOF・UPA・FIL</span></td><td>● 帯状疱疹（頻度高め、特にTOF）<br>● 感染症（上気道炎・肺炎）<br>● 静脈血栓塞栓症（TOFで注意）<br>● 悪性腫瘍・MACE（50歳以上）<br>● 脂質異常症（LDL上昇）<br>● 貧血・好中球減少</td><td>● 帯状疱疹ワクチン（投与前に検討）<br>● 脂質プロファイル定期確認<br>● CBC・肝機能・腎機能<br>● 血栓リスク評価<br>● 結核・B肝スクリーニング</td><td>50歳以上でCV・悪性腫瘍リスク因子があるならTOFは慎重に。UPA・FILはJAK1選択的でTOFより安全性改善。妊婦・妊娠希望は禁忌。</td></tr>
+      </tbody>
+    </table></div>
+    <div class="warn-box">⚠️ 全バイオ製剤共通：投与前に必ず結核・B型肝炎・生ワクチン接種歴を確認。活動性感染症がある場合は投与禁忌。手術・重篤感染時は休薬を検討。</div>
+  </div>
+
+  <!-- 保険適用 -->
+  <div id="tab-ins" class="section">
+    <div class="card">
+      <div class="card-title">保険適用の共通前提条件</div>
+      <p style="font-size:13px;color:#555;line-height:1.7">中等症〜重症のCD・UCで、<strong style="font-weight:500">既存の標準療法（ステロイド、免疫調節薬〔AZA/6-MP〕等）で効果不十分または不耐</strong>であることが基本要件。</p>
+    </div>
+    <div style="overflow-x:auto"><table>
+      <thead><tr><th style="width:130px">薬剤</th><th>保険承認疾患（日本）</th><th>主な審査要件・条件</th></tr></thead>
+      <tbody>
+        <tr><td><span class="dose-drug">IFX</span><br><span class="dose-label">レミケード</span></td><td><span class="badge b-both">CD・UC</span></td><td>CD：中等症〜重症、既存治療無効・不耐。瘻孔形成にも有効。UC：ステロイド・免疫調節薬に不応。</td></tr>
+        <tr><td><span class="dose-drug">ADA</span><br><span class="dose-label">ヒュミラ</span></td><td><span class="badge b-both">CD・UC</span></td><td>TNF阻害薬初回または2次無効後。在宅自己注射が可能で外来管理に優れる。</td></tr>
+        <tr><td><span class="dose-drug">GOL</span><br><span class="dose-label">シンポニー</span></td><td><span class="badge b-uc">UC</span></td><td>中等症〜重症UC。ステロイド・免疫調節薬に不十分な効果。</td></tr>
+        <tr><td><span class="dose-drug">UST</span><br><span class="dose-label">ステラーラ</span></td><td><span class="badge b-both">CD・UC</span></td><td>TNF阻害薬に効果不十分・不耐の中等症〜重症例（1st biologicとしての使用も可）。</td></tr>
+        <tr><td><span class="dose-drug">RIS</span><br><span class="dose-label">スキリージ</span></td><td><span class="badge b-cd">CD</span><br><span class="dose-label">米FDA：UC承認済</span></td><td>中等症〜重症CD。既存の生物学的製剤に効果不十分または不耐。2022年承認（日本）。</td></tr>
+        <tr><td><span class="dose-drug">MIL</span><br><span class="dose-label">オンボー</span></td><td><span class="badge b-uc">UC</span><br><span class="dose-label">米FDA：CD承認済</span></td><td>中等症〜重症UC。既存治療または生物学的製剤に効果不十分。2023年承認（日本）。</td></tr>
+        <tr class="updated-row">
+          <td><span class="dose-drug">GSK</span> <span class="badge b-new">修正</span><br><span class="dose-label">トレムフィア</span></td>
+          <td><span class="badge b-uc">UC</span> 2025年3月承認<br><span class="badge b-cd">CD</span> 2025年6月承認</td>
+          <td>UC・CDともに既存治療またはadvanced therapy（TNFα拮抗薬・VED・JAK阻害薬等）で効果不十分または忍容性不良の中等症〜重症例。承認が比較的新しいため保険審査の運用細則は今後明確化される見込み。</td>
+        </tr>
+        <tr><td><span class="dose-drug">VED</span><br><span class="dose-label">エンタイビオ</span></td><td><span class="badge b-both">CD・UC</span></td><td>TNF阻害薬に効果不十分・不耐の中等症〜重症例。感染リスクが高い患者にも。</td></tr>
+        <tr><td><span class="dose-drug">TOF</span><br><span class="dose-label">ゼルヤンツ</span></td><td><span class="badge b-uc">UC</span></td><td>中等症〜重症UC。既存の生物学的製剤に効果不十分・不耐。50歳以上でリスク因子あり：慎重に適応判断。</td></tr>
+        <tr><td><span class="dose-drug">UPA</span><br><span class="dose-label">リンヴォック</span></td><td><span class="badge b-both">CD・UC</span></td><td>CD・UCともに既存治療または生物学的製剤に効果不十分。CDは2023年承認（日本）。</td></tr>
+        <tr><td><span class="dose-drug">FIL</span><br><span class="dose-label">ジセレカ</span></td><td><span class="badge b-uc">UC</span></td><td>中等症〜重症UC。既存治療または生物学的製剤に効果不十分・不耐。2022年承認（日本）。</td></tr>
+      </tbody>
+    </table></div>
+    <div class="info-box">📋 処方時の注意：感染症スクリーニング（結核・B型肝炎）の実施記録が審査上必要。バイオ後続品（BS）への切り替えの際はインフォームドコンセントと記録が必要。</div>
+  </div>
+
+  <p class="footer">※本資料はAIによる情報整理です。実際の処方は最新の添付文書・ガイドラインをご確認ください。</p>
+</div>
+
+<script>
+function showTab(id, el){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('tab-'+id).classList.add('active');
+  el.classList.add('active');
+}
+function filterDrugs(f){
+  document.querySelectorAll('.fbtn').forEach(b=>b.classList.remove('on'));
+  document.getElementById('f-'+f).classList.add('on');
+  document.querySelectorAll('.drug-row').forEach(r=>{
+    var d=r.dataset.dis;
+    if(f==='all'||d===f||d==='both'){r.classList.add('show')}
+    else{r.classList.remove('show')}
+  });
+}
+</script>
+</body>
+</html>
