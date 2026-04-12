@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IBD 内服薬まとめ（バイオ製剤以外）v4</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Helvetica Neue',Arial,'Hiragino Kaku Gothic ProN','Hiragino Sans',Meiryo,sans-serif;color:#1a1a1a;background:#f5f5f3;font-size:14px}
+.container{max-width:1100px;margin:0 auto;padding:24px 16px}
+h1{font-size:20px;font-weight:500;margin-bottom:4px}
+.subtitle{font-size:12px;color:#888;margin-bottom:20px}
+.tabs{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:20px;border-bottom:1px solid #ddd;padding-bottom:0}
+.tab{padding:8px 14px;font-size:13px;cursor:pointer;border:none;background:none;color:#888;border-bottom:2px solid transparent;margin-bottom:-1px;transition:color 0.15s}
+.tab:hover{color:#333}
+.tab.active{color:#185FA5;border-bottom-color:#185FA5;font-weight:500}
+.section{display:none}.section.active{display:block}
+.filter-bar{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap;align-items:center}
+.fbtn{padding:5px 12px;font-size:12px;border:1px solid #ccc;border-radius:20px;cursor:pointer;background:#fff;color:#666;transition:all 0.15s}
+.fbtn.on{background:#E6F1FB;border-color:#185FA5;color:#0C447C;font-weight:500}
+table{width:100%;border-collapse:collapse;font-size:13px;background:#fff;border-radius:10px;overflow:hidden}
+th{background:#f0f0ec;padding:9px 10px;text-align:left;font-weight:500;font-size:12px;color:#666;border-bottom:1px solid #e0e0e0}
+td{padding:9px 10px;border-bottom:1px solid #ececec;vertical-align:top;line-height:1.6}
+tr:last-child td{border-bottom:none}
+.badge{display:inline-block;padding:2px 7px;border-radius:10px;font-size:11px;font-weight:500;white-space:nowrap}
+.b-5asa{background:#E1F5EE;color:#0F6E56}
+.b-ste{background:#FAEEDA;color:#854F0B}
+.b-imm{background:#EEEDFE;color:#3C3489}
+.b-cal{background:#FAECE7;color:#993C1D}
+.b-integ{background:#E6F1FB;color:#185FA5}
+.b-s1p{background:#FBEAF0;color:#72243E}
+.b-cd{background:#E6F1FB;color:#185FA5}
+.b-uc{background:#EAF3DE;color:#3B6D11}
+.b-both{background:#F1EFE8;color:#5F5E5A}
+.b-new{background:#FBEAF0;color:#72243E;border:1px solid #ED93B1}
+.b-cheap{background:#EAF3DE;color:#3B6D11}
+.b-mid{background:#FAEEDA;color:#854F0B}
+.b-high{background:#FAECE7;color:#993C1D}
+.b-veryhigh{background:#FCEBEB;color:#A32D2D}
+.card{background:#fff;border:1px solid #e0e0e0;border-radius:10px;padding:14px 16px;margin-bottom:14px}
+.card-title{font-size:14px;font-weight:500;margin-bottom:10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.drug-row{display:none}
+.drug-row.show{display:table-row}
+.new-row{background:#fff8fb}
+.info-box{background:#E6F1FB;border-left:3px solid #185FA5;padding:10px 14px;font-size:12px;color:#0C447C;margin-top:10px;line-height:1.6}
+.warn-box{background:#FAEEDA;border-left:3px solid #BA7517;padding:10px 14px;font-size:12px;color:#633806;margin-top:10px;line-height:1.6}
+.caution-box{background:#FCEBEB;border-left:3px solid #A32D2D;padding:10px 14px;font-size:12px;color:#501313;margin-top:10px;line-height:1.6}
+.new-box{background:#FBEAF0;border-left:3px solid #D4537E;padding:10px 14px;font-size:12px;color:#72243E;margin-top:10px;line-height:1.6}
+.dose-drug{font-weight:500;font-size:13px}
+.dose-label{font-size:11px;color:#999}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.algo-box{background:#f7f7f4;border-radius:8px;padding:12px 14px;font-size:13px;line-height:1.7}
+.algo-box h4{font-size:13px;font-weight:500;margin-bottom:6px;color:#333}
+.legend{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px;font-size:12px;align-items:center}
+.header-bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+.footer{margin-top:24px;font-size:11px;color:#aaa;text-align:right}
+@media(max-width:600px){.grid2{grid-template-columns:1fr}.tabs{gap:2px}.tab{padding:7px 9px;font-size:12px}}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header-bar">
+    <div>
+      <h1>IBD 内服薬まとめ（バイオ製剤以外）</h1>
+      <p class="subtitle">対象：クローン病（CD）・潰瘍性大腸炎（UC）｜最終更新：2025年6月 v4（薬価タブ追加・カログラ追加・ブデソニド3製剤修正）</p>
+    </div>
+    <span class="badge b-new">2025年6月 更新 v4</span>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="showTab('list',this)">薬剤一覧・作用機序</button>
+    <button class="tab" onclick="showTab('dose',this)">用法・用量</button>
+    <button class="tab" onclick="showTab('price',this)">薬価・費用目安</button>
+    <button class="tab" onclick="showTab('select',this)">適応・使い分け</button>
+    <button class="tab" onclick="showTab('se',this)">副作用・注意事項</button>
+    <button class="tab" onclick="showTab('ins',this)">保険適用・審査基準</button>
+  </div>
+
+  <!-- 薬剤一覧 -->
+  <div id="tab-list" class="section active">
+    <div class="filter-bar">
+      <span style="font-size:12px;color:#888">疾患で絞り込み：</span>
+      <button class="fbtn on" id="f-all" onclick="filterDrugs('all')">すべて</button>
+      <button class="fbtn" id="f-cd" onclick="filterDrugs('cd')">クローン病</button>
+      <button class="fbtn" id="f-uc" onclick="filterDrugs('uc')">潰瘍性大腸炎</button>
+    </div>
+    <div style="overflow-x:auto"><table>
+      <thead><tr><th>薬剤名（略号）</th><th>分類</th><th>適応</th><th>作用機序・特徴</th><th>剤形</th></tr></thead>
+      <tbody>
+        <tr class="drug-row show" data-dis="both"><td><span class="dose-drug">サラゾスルファピリジン</span><br><span class="dose-label">SASP / サラゾピリン</span></td><td><span class="badge b-5asa">5-ASA製剤</span></td><td><span class="badge b-both">CD・UC</span></td><td>腸内細菌により5-ASAとスルファピリジンに分解。5-ASAが局所で抗炎症作用。関節炎合併例にも有効</td><td>経口錠</td></tr>
+        <tr class="drug-row show" data-dis="both"><td><span class="dose-drug">メサラジン（ペンタサ）</span><br><span class="dose-label">5-ASA / 時間依存性放出</span></td><td><span class="badge b-5asa">5-ASA製剤</span></td><td><span class="badge b-both">CD・UC</span></td><td>小腸〜大腸全域に放出。CDの小腸病変にも対応</td><td>経口 / 坐剤 / 注腸</td></tr>
+        <tr class="drug-row show" data-dis="uc"><td><span class="dose-drug">メサラジン（アサコール）</span><br><span class="dose-label">5-ASA / pH依存性放出</span></td><td><span class="badge b-5asa">5-ASA製剤</span></td><td><span class="badge b-uc">UC</span></td><td>pH7以上で溶解し終末回腸〜大腸に放出。UC専用</td><td>経口錠</td></tr>
+        <tr class="drug-row show" data-dis="uc"><td><span class="dose-drug">メサラジン（リアルダ）</span><br><span class="dose-label">5-ASA / MMX製剤</span></td><td><span class="badge b-5asa">5-ASA製剤</span></td><td><span class="badge b-uc">UC</span></td><td>大腸全域に均一放出。1日1回でアドヒアランス良好。UC専用</td><td>経口錠</td></tr>
+        <tr class="drug-row show" data-dis="both"><td><span class="dose-drug">プレドニゾロン</span><br><span class="dose-label">PSL / プレドニン他</span></td><td><span class="badge b-ste">全身ステロイド</span></td><td><span class="badge b-both">CD・UC</span></td><td>グルココルチコイド受容体を介した広範な抗炎症・免疫抑制作用。寛解導入のみ使用</td><td>経口錠</td></tr>
+        <tr class="drug-row show" data-dis="cd"><td><span class="dose-drug">ブデソニド（ゼンタコート）</span><br><span class="dose-label">局所ステロイド / CD用経口</span></td><td><span class="badge b-ste">局所ステロイド</span></td><td><span class="badge b-cd">CD</span></td><td>回腸〜上行結腸に放出。肝初回通過効果で全身移行が少なく副作用軽減。2018年承認</td><td>経口カプセル</td></tr>
+        <tr class="drug-row show" data-dis="uc"><td><span class="dose-drug">ブデソニド（コレチメント）</span><br><span class="dose-label">局所ステロイド / UC用経口</span></td><td><span class="badge b-ste">局所ステロイド</span></td><td><span class="badge b-uc">UC</span></td><td>MMX技術で大腸全域に均一放出。1日1回。全身副作用を最小化。2023年承認</td><td>経口錠</td></tr>
+        <tr class="drug-row show" data-dis="uc"><td><span class="dose-drug">ブデソニド（レクタブル）</span><br><span class="dose-label">局所ステロイド / UC用注腸フォーム</span></td><td><span class="badge b-ste">局所ステロイド</span></td><td><span class="badge b-uc">UC</span></td><td>直腸〜左側大腸に局所投与。注腸液より広がりやすく忍容性良好</td><td>注腸フォーム</td></tr>
+        <tr class="drug-row show" data-dis="both"><td><span class="dose-drug">アザチオプリン</span><br><span class="dose-label">AZA / イムラン・アザニン</span></td><td><span class="badge b-imm">チオプリン製剤</span></td><td><span class="badge b-both">CD・UC</span></td><td>6-TGNへ代謝されリンパ球増殖を抑制。ステロイド依存例の離脱・バイオ製剤の抗体産生抑制に有用</td><td>経口錠</td></tr>
+        <tr class="drug-row show" data-dis="both"><td><span class="dose-drug">6-メルカプトプリン</span><br><span class="dose-label">6-MP / ロイケリン</span></td><td><span class="badge b-imm">チオプリン製剤</span></td><td><span class="badge b-both">CD・UC</span></td><td>AZAの活性代謝物。AZA不耐の場合の代替</td><td>経口錠</td></tr>
+        <tr class="drug-row show" data-dis="cd"><td><span class="dose-drug">メトトレキサート</span><br><span class="dose-label">MTX / メソトレキセート</span></td><td><span class="badge b-imm">免疫調節薬</span></td><td><span class="badge b-cd">CD</span></td><td>葉酸代謝拮抗薬。リンパ球増殖・炎症サイトカイン産生を抑制。CDのステロイド依存例に</td><td>経口 / 皮下注</td></tr>
+        <tr class="drug-row show" data-dis="uc"><td><span class="dose-drug">タクロリムス</span><br><span class="dose-label">TAC / プログラフ</span></td><td><span class="badge b-cal">カルシニューリン阻害薬</span></td><td><span class="badge b-uc">UC</span></td><td>IL-2産生抑制によりT細胞活性化を遮断。重症・難治性UCの救済療法</td><td>経口カプセル</td></tr>
+        <tr class="drug-row show" data-dis="uc"><td><span class="dose-drug">カロテグラストメチル</span><br><span class="dose-label">カログラ（2022年3月承認）</span></td><td><span class="badge b-integ">経口インテグリン阻害薬</span></td><td><span class="badge b-uc">UC</span></td><td>α4β1・α4β7インテグリン両方を阻害。世界初の経口インテグリン阻害薬。<strong style="color:#993C1D">維持療法不可・最長6ヶ月</strong></td><td>経口錠</td></tr>
+        <tr class="drug-row show new-row" data-dis="uc"><td><span class="dose-drug">オザニモド</span> <span class="badge b-new">NEW</span><br><span class="dose-label">ゼポジア（2024年12月承認）</span></td><td><span class="badge b-s1p">S1P受容体調節薬</span></td><td><span class="badge b-uc">UC</span></td><td>S1P1・S1P5受容体に結合しリンパ球をリンパ節内に保持。漸増投与が必要</td><td>経口カプセル</td></tr>
+        <tr class="drug-row show new-row" data-dis="uc"><td><span class="dose-drug">エトラシモド</span> <span class="badge b-new">NEW</span><br><span class="dose-label">ベルスピティ（2025年6月承認）</span></td><td><span class="badge b-s1p">S1P受容体調節薬</span></td><td><span class="badge b-uc">UC</span></td><td>S1P1・S1P4・S1P5受容体に選択的に結合。漸増不要・固定用量で開始が簡便</td><td>経口錠</td></tr>
+      </tbody>
+    </table></div>
+    <div class="info-box">💊 JAK阻害薬（トファシチニブ・ウパダシチニブ・フィルゴチニブ）も経口薬ですが、バイオ製剤まとめに記載済みのため本表では省略しています。</div>
+  </div>
+
+  <!-- 用法・用量 -->
+  <div id="tab-dose" class="section">
+    <div class="card">
+      <div class="card-title"><span class="badge b-5asa">5-ASA製剤</span></div>
+      <div style="overflow-x:auto"><table>
+        <thead><tr><th style="width:150px">薬剤</th><th>用法・用量</th><th>備考</th></tr></thead>
+        <tbody>
+          <tr><td><span class="dose-drug">SASP</span><br><span class="dose-label">サラゾピリン</span></td><td>活動期：2〜4g/日 分4<br>維持期：1〜2g/日</td><td>葉酸欠乏・スルファ系アレルギーに注意</td></tr>
+          <tr><td><span class="dose-drug">メサラジン（ペンタサ）</span></td><td>活動期：2400〜4000mg/日 分2〜4<br>維持期：1500〜2250mg/日</td><td>CD・UC両方に使用可</td></tr>
+          <tr><td><span class="dose-drug">メサラジン（アサコール）</span></td><td>活動期：2400〜3600mg/日 分3<br>維持期：2400mg/日</td><td>UC専用。大腸のみ放出</td></tr>
+          <tr><td><span class="dose-drug">メサラジン（リアルダ）</span></td><td>活動期：2400〜4800mg/日 <strong style="font-weight:500">1日1回</strong><br>維持期：2400mg/日</td><td>1日1回でアドヒアランス良好。UC専用</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+    <div class="card">
+      <div class="card-title"><span class="badge b-ste">ステロイド</span></div>
+      <div style="overflow-x:auto"><table>
+        <thead><tr><th style="width:150px">薬剤</th><th>用法・用量</th><th>備考</th></tr></thead>
+        <tbody>
+          <tr><td><span class="dose-drug">プレドニゾロン</span></td><td>導入：30〜40mg/日（重症60mg/日）<br>2〜4週毎に5mgずつ漸減 → 早期離脱</td><td>維持療法・長期使用は原則禁忌</td></tr>
+          <tr><td><span class="dose-drug">ゼンタコート</span><br><span class="dose-label">CD用 経口</span></td><td>9mg/日 朝1回（8週間）→ 6mg/日に漸減</td><td>回腸〜上行結腸型CDに。全身副作用が少ない</td></tr>
+          <tr><td><span class="dose-drug">コレチメント</span><br><span class="dose-label">UC用 経口</span></td><td>9mg/日 朝1回（8週間）→ 漸減</td><td>全大腸型UCに。1日1回投与</td></tr>
+          <tr><td><span class="dose-drug">レクタブル</span><br><span class="dose-label">UC用 注腸フォーム</span></td><td>2mg/回（1プッシュ）1日2回 直腸内投与 × 8週間</td><td>直腸〜左側大腸に局所投与。全身吸収が少ない</td></tr>
+        </tbody>
+      </table></div>
+      <div class="warn-box">⚠️ ステロイドは寛解導入のみ使用。維持療法・長期連用は原則禁忌。ステロイド依存・抵抗例はAZA・バイオ製剤・JAK・S1P薬への移行を検討。</div>
+    </div>
+    <div class="card">
+      <div class="card-title"><span class="badge b-imm">免疫調節薬</span></div>
+      <div style="overflow-x:auto"><table>
+        <thead><tr><th style="width:150px">薬剤</th><th>用法・用量</th><th>備考</th></tr></thead>
+        <tbody>
+          <tr><td><span class="dose-drug">AZA</span><br><span class="dose-label">イムラン・アザニン</span></td><td>1〜2mg/kg/日（通常50〜100mg/日）<br>効果発現まで3〜6ヶ月</td><td>NUDT15遺伝子多型確認が望ましい。定期CBC必須</td></tr>
+          <tr><td><span class="dose-drug">6-MP</span><br><span class="dose-label">ロイケリン</span></td><td>0.5〜1.0mg/kg/日（通常25〜50mg/日）</td><td>AZA不耐の場合の代替</td></tr>
+          <tr><td><span class="dose-drug">MTX</span><br><span class="dose-label">メソトレキセート</span></td><td>導入：15〜25mg/週（皮下注または経口）<br>維持：15mg/週</td><td>葉酸5mg/週を必ず併用。妊婦禁忌・避妊必須</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+    <div class="card">
+      <div class="card-title"><span class="badge b-cal">カルシニューリン阻害薬</span></div>
+      <div style="overflow-x:auto"><table>
+        <thead><tr><th style="width:150px">薬剤</th><th>用法・用量</th><th>備考</th></tr></thead>
+        <tbody>
+          <tr><td><span class="dose-drug">タクロリムス</span><br><span class="dose-label">プログラフ</span></td><td>導入：トラフ値10〜15ng/mLを目標（0.1mg/kg/日 分2）<br>維持：トラフ5〜10ng/mL</td><td>血中濃度モニタリング必須。早期にバイオ等への橋渡しを</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+    <div class="card">
+      <div class="card-title"><span class="badge b-integ">経口インテグリン阻害薬</span></div>
+      <div style="overflow-x:auto"><table>
+        <thead><tr><th style="width:150px">薬剤</th><th>用法・用量</th><th>備考</th></tr></thead>
+        <tbody>
+          <tr><td><span class="dose-drug">カログラ</span></td><td>960mg（8錠）1日3回 食後<br><span style="color:#993C1D;font-weight:500">最長6ヶ月まで。休薬8週以上</span></td><td>1回8錠と錠数が多い。維持療法には使用不可</td></tr>
+        </tbody>
+      </table></div>
+      <div class="caution-box">⛔ カログラは維持療法への使用は禁忌。PMLリスクを考慮し最長6ヶ月以内。6ヶ月後は8週以上の休薬が必要。</div>
+    </div>
+    <div class="card">
+      <div class="card-title"><span class="badge b-s1p">S1P受容体調節薬</span> <span class="badge b-new">NEW</span></div>
+      <div style="overflow-x:auto"><table>
+        <thead><tr><th style="width:150px">薬剤</th><th>用法・用量</th><th>備考</th></tr></thead>
+        <tbody>
+          <tr class="new-row"><td><span class="dose-drug">オザニモド</span><br><span class="dose-label">ゼポジア</span></td><td><strong style="font-weight:500">漸増必須：</strong><br>1〜4日目：0.23mg 1日1回<br>5〜7日目：0.46mg 1日1回<br>8日目以降：0.92mg 1日1回</td><td>徐脈リスクのため漸増必須。投与前に心電図・眼科検査</td></tr>
+          <tr class="new-row"><td><span class="dose-drug">エトラシモド</span><br><span class="dose-label">ベルスピティ</span></td><td><strong style="font-weight:500">漸増不要：</strong><br>2mg 1日1回（固定用量）</td><td>漸増不要で開始が簡便。投与前に心電図・眼科検査</td></tr>
+        </tbody>
+      </table></div>
+      <div class="new-box">✦ オザニモド2024年12月・エトラシモド2025年6月に日本承認。S1P薬は現在UCのみ適応。</div>
+    </div>
+  </div>
+
+  <!-- 薬価 -->
+  <div id="tab-price" class="section">
+    <div class="legend">
+      <span style="font-size:12px;color:#666">費用感：</span>
+      <span class="badge b-cheap">低（〜500円/日）</span>
+      <span class="badge b-mid">中（500〜2,000円/日）</span>
+      <span class="badge b-high">高（2,000〜4,000円/日）</span>
+      <span class="badge b-veryhigh">最高（4,000円〜/日）</span>
+    </div>
+    <div style="overflow-x:auto"><table>
+      <thead><tr><th>薬剤</th><th>規格・薬価（先発品）</th><th>標準用量での概算1日薬価</th><th>月額概算</th><th>費用感</th></tr></thead>
+      <tbody>
+        <tr><td><span class="dose-drug">SASP</span><br><span class="dose-label">サラゾピリン錠500mg</span></td><td>約18円/錠</td><td>2〜4g/日 = 4〜8錠<br>≒ 72〜144円/日</td><td>≒ 2,200〜4,300円/月</td><td><span class="badge b-cheap">低</span></td></tr>
+        <tr><td><span class="dose-drug">メサラジン（ペンタサ）</span><br><span class="dose-label">500mg錠</span></td><td>45.8円/錠</td><td>4000mg/日 = 8錠<br>≒ 366円/日</td><td>≒ 11,000円/月</td><td><span class="badge b-cheap">低</span></td></tr>
+        <tr><td><span class="dose-drug">メサラジン（アサコール）</span><br><span class="dose-label">400mg錠</span></td><td>26.7円/錠<br><span class="dose-label">（2025年改定後）</span></td><td>3600mg/日 = 9錠<br>≒ 240円/日</td><td>≒ 7,200円/月</td><td><span class="badge b-cheap">低</span></td></tr>
+        <tr><td><span class="dose-drug">メサラジン（リアルダ）</span><br><span class="dose-label">1200mg錠</span></td><td>162.2円/錠</td><td>4800mg/日 = 4錠<br>≒ 649円/日</td><td>≒ 19,500円/月</td><td><span class="badge b-mid">中</span></td></tr>
+        <tr><td><span class="dose-drug">プレドニゾロン</span><br><span class="dose-label">5mg錠</span></td><td>約9〜10円/錠</td><td>30〜40mg/日 = 6〜8錠<br>≒ 60〜80円/日</td><td>短期使用のため参考値</td><td><span class="badge b-cheap">低</span></td></tr>
+        <tr><td><span class="dose-drug">ゼンタコート</span><br><span class="dose-label">3mgカプセル</span></td><td>約178円/カプセル</td><td>9mg/日 = 3カプセル<br>≒ 534円/日</td><td>≒ 16,000円/月</td><td><span class="badge b-mid">中</span></td></tr>
+        <tr><td><span class="dose-drug">コレチメント</span><br><span class="dose-label">9mg錠</span></td><td>約650円/錠</td><td>9mg/日 = 1錠<br>≒ 650円/日</td><td>≒ 19,500円/月</td><td><span class="badge b-mid">中</span></td></tr>
+        <tr><td><span class="dose-drug">AZA（アザニン）</span><br><span class="dose-label">50mg錠</span></td><td>139.9円/錠</td><td>100mg/日 = 2錠<br>≒ 280円/日</td><td>≒ 8,400円/月</td><td><span class="badge b-cheap">低</span></td></tr>
+        <tr><td><span class="dose-drug">タクロリムス（プログラフ）</span><br><span class="dose-label">1mgカプセル</span></td><td>約1,500〜2,000円/カプセル<br><span class="dose-label">※血中濃度依存で変動</span></td><td>用量依存（血中濃度による）<br>≒ 3,000〜6,000円/日</td><td>≒ 9〜18万円/月</td><td><span class="badge b-veryhigh">最高</span></td></tr>
+        <tr><td><span class="dose-drug">カログラ</span><br><span class="dose-label">120mg錠</span></td><td>199.7円/錠</td><td>960mg×3回 = 24錠<br><strong style="font-weight:500">4,793円/日</strong></td><td>≒ 14.4万円/月</td><td><span class="badge b-veryhigh">最高</span></td></tr>
+        <tr class="new-row"><td><span class="dose-drug">オザニモド（ゼポジア）</span><br><span class="dose-label">0.92mgカプセル</span></td><td>4,792.8円/カプセル</td><td>0.92mg×1回<br><strong style="font-weight:500">4,793円/日</strong></td><td>≒ 14.4万円/月</td><td><span class="badge b-veryhigh">最高</span></td></tr>
+        <tr class="new-row"><td><span class="dose-drug">エトラシモド（ベルスピティ）</span><br><span class="dose-label">2mg錠</span></td><td>4,792.8円/錠</td><td>2mg×1回<br><strong style="font-weight:500">4,793円/日</strong></td><td>≒ 14.4万円/月</td><td><span class="badge b-veryhigh">最高</span></td></tr>
+      </tbody>
+    </table></div>
+    <div class="info-box">📋 上記は薬剤費のみの目安です（2025年4月改定薬価を参照）。実際の患者負担額は保険の種類・難病医療費助成（指定難病）の有無により大きく異なります。<br>潰瘍性大腸炎（指定難病97番）・クローン病（指定難病96番）は指定難病のため、医療費助成制度を活用することで自己負担が大幅に軽減されます。受給者証の取得を積極的に支援してください。</div>
+    <div class="warn-box">⚠️ タクロリムス・カログラ・S1P薬は1日薬価が非常に高額です。薬価は毎年4月に改定されるため、最新値は薬価基準またはPMDA・KEGGでご確認ください。</div>
+  </div>
+
+  <!-- 適応・使い分け -->
+  <div id="tab-select" class="section">
+    <div class="card">
+      <div class="card-title">重症度別・疾患別の治療ステップ</div>
+      <div style="overflow-x:auto"><table>
+        <thead><tr><th>重症度</th><th>クローン病（CD）</th><th>潰瘍性大腸炎（UC）</th></tr></thead>
+        <tbody>
+          <tr><td style="font-weight:500">軽症</td><td>メサラジン（ペンタサ）</td><td>メサラジン各製剤 ＋ 局所療法（坐剤・注腸・レクタブル）</td></tr>
+          <tr><td style="font-weight:500">中等症</td><td>ゼンタコートまたはPSL → AZA/6-MP追加 → バイオ・JAK移行</td><td>5-ASA増量 ＋ PSL / コレチメント / レクタブル → カログラ（5-ASA不応時） → AZA/6-MP追加 → バイオ・JAK・S1P移行</td></tr>
+          <tr><td style="font-weight:500">重症・難治</td><td>PSL（入院）→ バイオ・JAK移行</td><td>PSL（入院）→ タクロリムスまたはIFX（救済）→ バイオ・JAK・S1P移行</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+    <div class="grid2">
+      <div class="algo-box"><h4>メサラジン製剤の選択</h4>ペンタサ：CD・UC両方に。アサコール・リアルダ：UC専用（大腸のみ放出）。リアルダは1日1回でアドヒアランス改善に有利。直腸炎・左側大腸炎には坐剤・注腸（レクタブル）の追加が有効。</div>
+      <div class="algo-box"><h4>ブデソニド3製剤の使い分け</h4>ゼンタコート（経口）：回腸〜上行結腸型CD専用。コレチメント（経口MMX）：全大腸型UCに1日1回。レクタブル（注腸フォーム）：直腸〜左側大腸型UCに局所投与。3剤とも全身副作用が少ない。</div>
+      <div class="algo-box"><h4>カログラの位置付け</h4>5-ASA不応の中等症UCでステロイドを使いたくない場合の選択肢。維持療法不可（最長6ヶ月）のため、効果があれば次の維持療法をあらかじめ計画しておく必要がある。</div>
+      <div class="algo-box"><h4>チオプリン製剤の使い方</h4>効果発現まで3〜6ヶ月かかるため単独での導入は不向き。ステロイドとの併用で導入し維持療法として継続。バイオ製剤との併用で抗薬物抗体産生を抑制する目的でも重要。</div>
+      <div class="algo-box"><h4>タクロリムスの位置付け</h4>重症・難治性UCの短期救済療法。入院管理下でトラフ値をモニタリング。寛解導入後はAZA・バイオ製剤への橋渡しを計画的に行う。長期使用は腎毒性リスクあり。</div>
+      <div class="algo-box"><h4>S1P薬の位置付け</h4>既存治療不応の中等症〜重症UCに使用。経口薬で外来完結しやすい。バイオ製剤と同ラインの選択肢として使用可能。妊娠希望者には使用不可。</div>
+    </div>
+  </div>
+
+  <!-- 副作用 -->
+  <div id="tab-se" class="section">
+    <div style="overflow-x:auto"><table>
+      <thead><tr><th style="width:130px">薬剤分類</th><th>主な副作用・リスク</th><th>モニタリング</th><th>特記事項</th></tr></thead>
+      <tbody>
+        <tr><td><span class="badge b-5asa">5-ASA製剤</span></td><td>● 間質性腎炎（メサラジン）<br>● 間質性肺炎<br>● 肝障害<br>● 葉酸欠乏・男性不妊（SASP）</td><td>● 定期的な腎機能（Cr・eGFR）<br>● 肝機能・CBC</td><td>メサラジンの間質性腎炎は長期使用時に注意。定期的腎機能確認が重要。</td></tr>
+        <tr><td><span class="badge b-ste">ステロイド</span></td><td>● 骨粗鬆症・骨折<br>● 糖尿病悪化<br>● 感染症（結核再活性化）<br>● 精神症状・白内障・高血圧<br>● 副腎機能低下（急な中止禁忌）</td><td>● 血糖・血圧の定期測定<br>● 骨密度（長期時）<br>● 結核スクリーニング</td><td>ブデソニドは全身副作用が少ないが長期使用で副腎抑制が起こりうる。漸減は計画的に。</td></tr>
+        <tr><td><span class="badge b-imm">免疫調節薬</span></td><td>● 骨髄抑制（特に開始初期）<br>● 悪心・嘔吐・膵炎（AZA/6-MP）<br>● 肝障害・間質性肺炎（MTX）<br>● リンパ腫リスク（長期）<br>● 催奇形性（MTX：禁忌）</td><td>● CBC（2〜4週毎→安定後2〜3ヶ月毎）<br>● 肝機能・膵酵素<br>● NUDT15遺伝子多型（AZA）</td><td>NUDT15変異例は重篤な骨髄抑制リスク。MTXは葉酸5mg/週必須、妊娠前3ヶ月以上の中止が必要。</td></tr>
+        <tr><td><span class="badge b-cal">カルシニューリン阻害薬</span></td><td>● 腎毒性（トラフ値依存）<br>● 神経毒性（振戦・頭痛）<br>● 高血圧・高血糖・高K血症<br>● 感染症（日和見感染）</td><td>● トラフ値（頻回測定必須）<br>● 腎機能・電解質・血糖・血圧</td><td>血中濃度管理が最重要。早期のバイオ製剤等への橋渡しを計画する。</td></tr>
+        <tr><td><span class="badge b-integ">経口インテグリン阻害薬</span><br><span class="dose-label">カログラ</span></td><td>● 肝機能異常<br>● 頭痛・悪心・腹部不快感<br>● 上咽頭炎・上気道炎<br>● PML（理論的リスク・臨床報告なし）</td><td>● 定期CBC・肝機能<br>● JCウイルス抗体（監視）<br>● 神経症状の観察</td><td>副作用は比較的軽微。ただしPMLリスクから投与期間は最長6ヶ月。6ヶ月後は8週以上の休薬が必要。</td></tr>
+        <tr><td><span class="badge b-s1p">S1P受容体調節薬</span><br><span class="dose-label">オザニモド・エトラシモド</span></td><td>● 徐脈・房室ブロック（初回投与時）<br>● リンパ球減少（可逆的）<br>● 肝機能障害<br>● 帯状疱疹・黄斑浮腫<br>● めまい・頭痛</td><td>● 投与前心電図・眼科検査<br>● 定期CBC・肝機能<br>● 帯状疱疹ワクチン考慮</td><td>オザニモドは漸増投与（1〜7日間）が必須。エトラシモドは漸増不要。徐脈は初回投与直後に起こりやすく初回後6時間の観察を推奨。</td></tr>
+      </tbody>
+    </table></div>
+    <div class="warn-box">⚠️ 免疫調節薬・S1P薬・タクロリムス使用中は感染症リスクが増加。発熱・咳嗽時は早期受診を患者に指導する。生ワクチンは使用中・中止後一定期間は原則禁忌。</div>
+  </div>
+
+  <!-- 保険適用 -->
+  <div id="tab-ins" class="section">
+    <div style="overflow-x:auto"><table>
+      <thead><tr><th style="width:130px">薬剤</th><th>保険承認疾患（日本）</th><th>主な使用条件・注意</th></tr></thead>
+      <tbody>
+        <tr><td><span class="dose-drug">SASP / メサラジン各製剤</span></td><td><span class="badge b-both">CD・UC</span><br><span class="dose-label">（製剤により異なる）</span></td><td>アサコール・リアルダはUC専用。ペンタサはCD・UC両方に承認。製剤の適応外使用に注意。</td></tr>
+        <tr><td><span class="dose-drug">PSL</span></td><td><span class="badge b-both">CD・UC</span></td><td>寛解導入のみ。維持療法としての長期使用は原則不可。</td></tr>
+        <tr><td><span class="dose-drug">ゼンタコート</span></td><td><span class="badge b-cd">CD</span></td><td>回腸〜上行結腸型CDに限定。長期連用は不可。2018年承認。</td></tr>
+        <tr><td><span class="dose-drug">コレチメント</span></td><td><span class="badge b-uc">UC</span></td><td>活動期UC（重症を除く）。2023年承認。既存の5-ASA製剤で効果不十分なUCに使用。</td></tr>
+        <tr><td><span class="dose-drug">レクタブル</span></td><td><span class="badge b-uc">UC</span></td><td>直腸〜左側大腸型UCに局所使用。5-ASA製剤と組み合わせて使用可能。</td></tr>
+        <tr><td><span class="dose-drug">AZA / 6-MP</span></td><td><span class="badge b-both">CD・UC</span></td><td>単独での急性期治療は不可。ステロイド依存例の維持・バイオ製剤の抗体産生抑制目的で使用可。</td></tr>
+        <tr><td><span class="dose-drug">MTX</span></td><td><span class="badge b-cd">CD</span></td><td>UCへの保険適用なし（保険外）。CDのステロイド依存・不応例に使用。葉酸との併用必須。</td></tr>
+        <tr><td><span class="dose-drug">タクロリムス</span></td><td><span class="badge b-uc">UC</span></td><td>既存治療に効果不十分な中等症〜重症UC。血中濃度管理が必要。</td></tr>
+        <tr><td><span class="dose-drug">カログラ</span></td><td><span class="badge b-uc">UC</span></td><td>5-ASA製剤による治療で効果不十分な中等症UCに限定。維持療法には使用不可。2022年承認。</td></tr>
+        <tr class="new-row"><td><span class="dose-drug">オザニモド</span> <span class="badge b-new">NEW</span></td><td><span class="badge b-uc">UC</span></td><td>2024年12月承認。中等症〜重症UCで既存治療に効果不十分。</td></tr>
+        <tr class="new-row"><td><span class="dose-drug">エトラシモド</span> <span class="badge b-new">NEW</span></td><td><span class="badge b-uc">UC</span></td><td>2025年6月承認。中等症〜重症UCで既存治療に効果不十分。保険審査の運用細則は今後明確化の見込み。</td></tr>
+      </tbody>
+    </table></div>
+    <div class="info-box">📋 UC（指定難病97番）・CD（指定難病96番）は指定難病のため、難病医療費助成制度を活用可能。受給者証取得により高額な薬剤費の自己負担が大幅に軽減されます。積極的に患者への申請支援を行ってください。</div>
+  </div>
+
+  <p class="footer">※本資料はAIによる情報整理です。実際の処方は最新の添付文書・ガイドラインをご確認ください。薬価は2025年4月改定値を参照（最新値は薬価基準・PMDAでご確認ください）。</p>
+</div>
+
+<script>
+function showTab(id, el){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('tab-'+id).classList.add('active');
+  el.classList.add('active');
+}
+function filterDrugs(f){
+  document.querySelectorAll('.fbtn').forEach(b=>b.classList.remove('on'));
+  document.getElementById('f-'+f).classList.add('on');
+  document.querySelectorAll('.drug-row').forEach(r=>{
+    var d=r.dataset.dis;
+    if(f==='all'||d===f||d==='both'){r.classList.add('show')}
+    else{r.classList.remove('show')}
+  });
+}
+</script>
+</body>
+</html>
